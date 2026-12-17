@@ -81,18 +81,18 @@ mottakere as (
         fk_dim_kjonn
 ),
 
-bidrag_kravhaver as (
+forskudd_kravhaver as (
     select
-        fk_dim_tid,
+        fk_dim_tid_mnd as fk_dim_tid,
         fk_dim_geografi_bosted_kravhaver as fk_dim_geografi,
         kravhaver_fk_dim_alder as fk_dim_alder,
         kravhaver_fk_dim_kjonn as fk_dim_kjonn,
-        count(distinct fk_person1_kravhaver) as bidrag_antall_kravhavere
-    from fam_bb_bidrag
+        count(distinct fk_person1_kravhaver) as forskudd_antall_kravhavere
+    from fam_bb_forskudd
     where gyldig_flagg = 1
       and BELOP > 0
     group by
-        fk_dim_tid,
+        fk_dim_tid_mnd,
         fk_dim_geografi_bosted_kravhaver,
         kravhaver_fk_dim_alder,
         kravhaver_fk_dim_kjonn
@@ -122,9 +122,10 @@ final as (
 
         s.bidrag_antall_skyldnere,
         m.bidrag_antall_mottakere,
-        k.bidrag_antall_kravhavere,
-        fm.forskudd_antall_mottakere,
-        case
+        k.forskudd_antall_kravhavere,
+        fm.forskudd_antall_mottakere
+        /*
+        ,case
             when t1.ALDER_GRUPPE1_BESK IN ('19 år og under','20-24 år') then 'Under 25 år'
             when t1.ALDER_GRUPPE1_BESK = '25-29 år' then '25-29 år'
             when t1.ALDER_GRUPPE1_BESK = '30-34 år' then '30-34 år'
@@ -133,6 +134,7 @@ final as (
             when t1.ALDER_GRUPPE1_BESK IN ('45-49 år','50-54 år','55-59 år','60-64 år','65-69 år','70-74 år','75-79 år','80-84 år', '85-89 år', '90 år og over') then '45 år+'
             else 'Uoppgitt'
         end as alder_gruppe_bidrag 
+        */
 
     from {{ ref('dim_skjelett') }} t1
 
@@ -148,7 +150,7 @@ final as (
         and t1.fk_dim_alder = m.fk_dim_alder
         and t1.fk_dim_kjonn = m.fk_dim_kjonn
 
-    left join bidrag_kravhaver k
+    left join forskudd_kravhaver k
         on t1.fk_dim_tid = k.fk_dim_tid
         and t1.fk_dim_geografi = k.fk_dim_geografi
         and t1.fk_dim_alder = k.fk_dim_alder
