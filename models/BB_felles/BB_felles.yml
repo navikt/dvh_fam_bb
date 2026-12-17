@@ -26,12 +26,10 @@ models:
       - name: navarende_fylke_navn
       - name: navarende_fylke_nr_navn
       - name: fylke_gruppe_nr
-      - name: fylke_gruppe_besk
       - name: navarende_kommune_nr
       - name: navarende_kommune_navn
       - name: navarende_kommune_nr_navn
       - name: kommune_gruppe_nr
-      - name: kommune_gruppe_besk
       - name: bydel_nr
       - name: bydel_navn
       - name: navarende_fylke_navn
@@ -44,6 +42,7 @@ models:
       - name: ti_aar_gruppe_besk
       - name: alder_gruppe5_besk
       - name: alder_gruppe7_besk
+      - name: alder_gruppe_foreldre
 
 
   - name: dim_person_keys

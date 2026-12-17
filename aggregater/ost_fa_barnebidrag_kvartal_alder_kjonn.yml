@@ -1,0 +1,183 @@
+version: 1
+
+# Samler innstillinger og metadata for ett aggregat.
+definisjon:
+  # Identifiserer aggregatet med en unik id. Den må registreres i /statistikkprodukt_register.md.
+  # Produksjons id-er er (20000–22999); test-ID-er '00000'–'09999' (det krever flagget --ingen-id-validering).
+  # PX: MATRIX
+  id: '20011'
+  # Angir kildetabellen (OBT-tabell). Brukes for å hente kolonnekommentarer. De kan overstyres i denne filen.
+  referanse-tabell: obt_fa_barnebidrag_kvartal_prepub
+
+  # Aggregatnavn (norsk)
+  # PX: TITLE (norsk), brukt som tabellens tittel i menyen.
+  navn: Bidragspliktige, etter kjønn og alder.
+  # Valgfritt: engelsk.
+  navn-en: Child support debtors, by sex and age.
+  # Aggregatets innhold (norsk).
+  # PX: CONTENTS (norsk), første del av overskriften når tabellen åpnes.
+  innhold: Bidragspliktige, etter kjønne og alder.
+  # Valgfritt: engelsk.
+  innhold-en: Child support debtors, by sex and age.
+  # Valgfritt: Teamet med ansvar for datakilden. Publiseres ikke på statistikkbanken.
+  ansvarlig-team: Team Familie
+
+  # Samler metadata og visningsinnstillinger som gjelder Statistikkbanken (PX).
+  statistikkbank:
+    # Statistikkens tema (norsk) på nivå 2 i menyhierarkiet.
+    subject: Barnebidrag
+    # Valgfritt: engelsk.
+    subject-en: Child support debtors
+    # Angir en kode for temaet; må samsvare med kodeverk.
+    subject-kort: Barnebidrag
+    # Angir fagområdets navn på nivå 1 i menyhierarkiet; må samsvare med kodeverket.
+    subject-area: Familie
+    # Angir fagområdets kode fra kodeverket.
+    subject-code: FA
+
+    # Valgfritt: Norsk merknad, gjerne som markdown.
+    note: |
+      Denne statistikken inneholder antall pliktige av Barnebidrag per siste måned hvert kvartal, fordelt på alder og kjønn. 
+      
+      Se [Om statistikken: barnebidrag](https://www.nav.no/no/nav-og-samfunn/statistikk/familie-statistikk/relatert-informasjon/om-statistikken-barnebidrag).
+    # Valgfritt: engelsk.
+    note-en: |
+      These statistics contain the number of child support debtors as of the last month of each quarter, broken down by age and sex. 
+      
+      See [Om statistikken: barnebidrag](https://www.nav.no/no/nav-og-samfunn/statistikk/familie-statistikk/relatert-informasjon/om-statistikken-barnebidrag).
+    # Valgfritt: Fremheved viktig informasjon over den vanlige merknaden i en blå boks.
+    #notex: Brudd i statistikken før 2018.
+    # Valgfritt: engelsk.
+    #notex-en: Break in continuity for the statistics before 2018.
+
+    # Valgfritt: Angir om statistikken ikke lenger skal oppdateres. "YES" eller "NO". Trenger anførselstegn.
+    discontinued: "NO"
+    # Valgfritt: Angir om tabellen publiseres som offisiell statistikk. "YES" eller "NO". Trenger anførselstegn.
+    official-statistics: "NO"
+
+    # Valgfritt: Angir antall tellepunkter i startvisningen; positivt velger første N, negativt siste N, 0 ingen.
+    # SQ: STAT_VAR
+    sq: 1
+
+    # Definerer hva som er rader (stub) og hvilke som skal være kolonner (heading) i visningen i statistikkbank. OBS: Tellepunkt skal kun ha 1 ord: statistikkvariabel     
+    stub:      
+      - alder_gruppe_foreldre    
+    heading:      
+      - AAR_KVARTAL_BESK_KORT     
+      - KJONN_FLERTALL_BESK      
+      - statistikkvariabel
+
+    # Valgfritt: Statistikkseksjonen vises automatisk; her kan du angi ekstra kontaktpunkter som eksporteres som
+    # PX: CONTACT
+    #ekstra-kontakter:
+      # Angir teamet som kan gi informasjon om statistikken.
+    #  - navn: Team Familie
+        # Angir kontaktpunktets e-postadresse.
+    #    epost: eksempel@nav.no
+        # Valgfritt: Beskrivelse av kontaktpunktet.
+    #    beskrivelse: Team Familie kan svare på spørsmål om statistikken.
+        # Valgfritt: Angir et telefonnummer som tekst (med anførselstegn).
+    #    telefonnummer: "+47 12345678"
+
+  # Beskriver tidsdimensjonen.
+  periodisering:
+    # Angir datakolonnen i kildespørringen som inneholder perioden.
+    # CS: TIMEVAL, STUB
+    kolonne: aar_kvartal_besk_kort
+
+    # Norsk visningsnavn. Valgfritt: Overstyrer #NAVN fra referansetabellen.
+    # CR
+    navn: Kvartal
+    # Valgfritt: engelsk. Overstyrer #NAVN_EN fra referansetabellen.
+    navn-en: Quarter
+    # Norsk beskrivelse. Valgfritt: Overstyrer #INNHOLD fra referansetabellen.
+    innhold: Kvartalsperiode på formatet 2026K1.
+    # Valgfritt: engelsk. Overstyrer #INNHOLD_EN fra referansetabellen.
+    innhold-en: Quarter periode on the format 2026K1. (K for quarter in Norwegian)
+
+    # Valgfritt.
+    statistikkbank:
+      # Valgfritt: Velger antall perioder i startvisning; positivt velger første N, negativt siste N, 0 skjuler variabelen.
+      # SQ: periode
+      sq: 12
+
+  # Lister tellepunktskolonnene som behandles og prikkes hver for seg.
+  tellepunkter:
+    # Angir datakolonnen i kildespørringen som inneholder tellepunktet.
+    # CS DATA
+    - kolonne: bidrag_antall_skyldnere
+
+      # Norsk visningsnavn.
+      # CR
+      navn: Antall bidragspliktige
+      # Valgfritt: engelsk.
+      navn-en: Number of child support debtors
+      # Norsk beskrivelse
+      innhold: Antall personer som betaler barnebidrag
+      # Valgfritt: engelsk.
+      innhold-en: Number of child support debtors.
+
+      # Måleenheten på norsk.
+      # CR: enhet for tellepunktet
+      enhet: personer
+      # Valgfritt: engelsk.
+      enhet-en: persons
+
+      # Valgfritt.
+      statistikkbank:
+        # Valgfritt: Antall desimaler som vises. Del av DATA.
+        precision: 0
+
+  # Lister variabler som dataene fordeles etter.
+  variabler:
+    # Angir datakolonnen for variablen i kildespørringen.
+    # CS STUB
+    - kolonne: alder_gruppe_foreldre
+
+      # Norsk visningsnavn. Valgfritt: Overstyrer #NAVN fra referansetabellen.
+      # CR
+      navn: Aldersgruppe
+      # Valgfritt: engelsk. Overstyrer #NAVN_EN fra referansetabellen.
+      navn-en: Age group
+      # Norsk beskrivelse. Valgfritt: Overstyrer #INNHOLD fra referansetabellen.
+      # Valgfritt: Overstyrer #INNHOLD fra referansetabellen.
+      innhold: Alder i grupper.
+      # Valgfritt: engelsk. Overstyrer #INNHOLD_EN fra referansetabellen.
+      innhold-en: Age in groups.
+
+      # Valgfritt. Visningsinnstillinger for variablen.
+      statistikkbank:
+        # Velger første 3 verdier; positivt velger første N, negativt siste N, 0 skjuler variabelen etter alfabetisk sortering.
+        sq: 10
+
+    # Variable der all metadata hentes fra referansetabellen og sq default brukes.
+    - kolonne: kjonn_flertall_besk
+
+      # Norsk visningsnavn. Valgfritt: Overstyrer #NAVN fra referansetabellen.
+      # CR
+      navn: kjonn
+      # Valgfritt: engelsk. Overstyrer #NAVN_EN fra referansetabellen.
+      navn-en: Sex
+      # Norsk beskrivelse. Valgfritt: Overstyrer #INNHOLD fra referansetabellen.
+      # Valgfritt: Overstyrer #INNHOLD fra referansetabellen.
+      innhold: Kjønn.
+      # Valgfritt: engelsk. Overstyrer #INNHOLD_EN fra referansetabellen.
+      innhold-en: Sex.
+
+      # Valgfritt. Visningsinnstillinger for variablen.
+      statistikkbank:
+        # Velger første 3 verdier; positivt velger første N, negativt siste N, 0 skjuler variabelen etter alfabetisk sortering.
+        sq: 4
+
+  # Bestemmer hvordan innkommende perioder erstatter eller supplerer eksisterende data.
+  # Valgmuligheter:
+    # - overskriv_eksisterende_perioder: erstatter alle eksisterende data for perioden.
+    # - legg_til_nye_perioder: beholder eksisterende data for perioden, og legger til nye.
+  inkrementell-strategi: overskriv_eksisterende_perioder
+
+  # Angir R-formelen som beskriver sammenhenger brukt ved prikking.
+  formula: "~ aar_kvartal_besk_kort : (alder_gruppe_foreldre * kjonn_flertall_besk)"
+  # Angir om dataene skal prikkes.
+  prikking: true
+  # Angir om dataene er særskilt (påvirker småtallsgrense).
+  saerskilt: true
